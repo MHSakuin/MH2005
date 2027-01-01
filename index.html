@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+
+<!-- ================= UBAH DI SINI AJA ================= -->
+<script>
+// Nambah karya: salin satu blok { ... } di dalam "produk", tempel di bawahnya, ganti isinya.
+//   jenis  : ["Web"], ["Aplikasi"], atau ["Web", "Aplikasi"]
+//   status : "Aktif", "Dikembangkan", atau "Segera"
+//   link   : alamat web/aplikasinya (kosongkan "" kalau belum ada)
+//   slogan, ikon, label, fitur, struk, pasang : boleh dihapus kalau gak perlu
+window.MH2005 = {
+  produk: [
+    {
+      nama: "Sakuin",
+      jenis: ["Web", "Aplikasi"],
+      status: "Aktif",
+      slogan: "Duit kamu lari ke mana?",
+      deskripsi: "Catat jajan dalam hitungan detik, atur anggaran, dan nabung buat hal yang kamu mau.",
+      link: "https://mhsakuin.github.io/MH12/",
+      ikon: "https://mhsakuin.github.io/MH12/icon.svg",
+      label: ["Gratis", "Tanpa iklan", "Bisa offline", "Gak wajib login"],
+      fitur: ["Catat secepat kilat", "Anggaran anti boncos", "Target nabung", "Streak harian", "Tutupin saldo", "Mode gelap"],
+      struk: [
+        ["Es kopi susu ×14", 252000],
+        ["Ongkir & biaya admin", 96000],
+        ["Checkout jam 2 pagi", 318000],
+        ["Langganan lupa distop", 159000],
+        ["Parkir & receh", 74000]
+      ],
+      pasang: [
+        ["Android", "Buka di Chrome, ketuk ⋮, pilih Instal aplikasi."],
+        ["iPhone & iPad", "Buka di Safari, ketuk Bagikan, pilih Tambah ke Layar Utama."],
+        ["Laptop", "Di Chrome atau Edge, klik ikon pasang di bilah alamat."]
+      ]
+    }
+  ],
+
+  // Kontak yang kosong gak ditampilkan.
+  kontak: {
+    email: "",
+    whatsapp: "",   // mis. "0812xxxxxxxx"
+    instagram: "",  // mis. "namaakun"
+    tiktok: ""      // mis. "namaakun"
+  }
+};
+</script>
+<!-- ==================== selesai ==================== -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MH2005 — Web & Aplikasi</title>
+<meta name="description" content="Semua web dan aplikasi buatan MH2005, ngumpul di satu tempat.">
+<meta property="og:title" content="MH2005 — Web & Aplikasi">
+<meta property="og:description" content="Semua web dan aplikasi buatan MH2005, ngumpul di satu tempat.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='9' fill='%23d4fb4b' stroke='%2315121c' stroke-width='2'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='13' font-weight='900' fill='%2315121c' text-anchor='middle'%3EMH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Papan stiker: warna terang, garis tebal, bayangan keras, susunan bento */
+  :root {
+    --ink: #15121c;
+    --bg: #f4f0ff;
+    --surface: #ffffff;
+    --text: #15121c;
+    --line: #15121c;
+    --shadow: #15121c;
+    --dot: rgba(21, 18, 28, .13);
+    --blue: #2b35df;
+    --lime: #d4fb4b;
+    --pink: #ff78bb;
+    --orange: #ff8f45;
+    --lilac: #c3b0ff;
+    --yellow: #ffe45c;
+    --display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+    --body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #15121c; --surface: #231f31; --text: #f4f0ff; --line: #f4f0ff;
+      --shadow: #8f76f0; --dot: rgba(244, 240, 255, .1); color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #15121c; --surface: #231f31; --text: #f4f0ff; --line: #f4f0ff;
+    --shadow: #8f76f0; --dot: rgba(244, 240, 255, .1); color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  body {
+    margin: 0;
+    overflow-x: clip;
+    background: var(--bg) radial-gradient(var(--dot) 1.3px, transparent 1.4px) 0 0 / 22px 22px;
+    color: var(--text);
+    font: 500 16px/1.55 var(--body);
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px dashed currentColor; outline-offset: 4px; }
+  .wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 800; text-wrap: balance; }
+
+  /* Menu */
+  .nav {
+    position: sticky; top: 12px; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    margin-top: 12px; padding: 8px 8px 8px 20px;
+    background: var(--surface);
+    border: 2.5px solid var(--line); border-radius: 999px;
+    box-shadow: 4px 4px 0 var(--shadow);
+  }
+  .brand { font: 800 1.3rem var(--display); text-decoration: none; }
+  .menu { display: flex; align-items: center; gap: 4px; }
+  .menu a, .tema {
+    padding: 8px 14px; border: 0; border-radius: 999px; background: none;
+    color: var(--text); font: 700 .95rem var(--body); text-decoration: none; cursor: pointer;
+  }
+  .menu a:hover { background: var(--lime); color: var(--ink); }
+  .tema { background: var(--text); color: var(--bg); }
+
+  /* Bagian atas */
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: center;
+    padding-block: clamp(48px, 8vw, 96px) clamp(48px, 6vw, 80px);
+  }
+  h1 { margin: 0; font-size: clamp(2.9rem, 8.4vw, 6.25rem); line-height: 1.02; letter-spacing: -.035em; }
+  mark {
+    display: inline-block; padding: 0 .16em; margin-block: .06em;
+    background: var(--lime); color: var(--ink);
+    border: 3px solid var(--ink); border-radius: .22em;
+    box-shadow: 6px 6px 0 var(--shadow);
+    transform: rotate(-2.5deg);
+  }
+  .sub { max-width: 34ch; margin: 24px 0 32px; font-size: clamp(1.1rem, 2vw, 1.35rem); }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn {
+    display: inline-block; padding: 14px 24px;
+    border: 2.5px solid var(--line); border-radius: 999px;
+    background: var(--surface); color: var(--text);
+    font: 800 1rem var(--body); text-decoration: none; text-align: center;
+    box-shadow: 4px 4px 0 var(--shadow);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--shadow); }
+  .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--shadow); }
+  .btn.pink { background: var(--pink); color: var(--ink); }
+
+  .collage { position: relative; height: 320px; }
+  .badge { position: absolute; inset: 0; margin: auto; width: 240px; height: 240px; }
+  .badge .putar { transform-origin: 100px 100px; animation: putar 16s linear infinite; }
+  .sticker {
+    position: absolute; padding: 8px 18px;
+    border: 2.5px solid var(--ink); border-radius: 999px;
+    color: var(--ink); font: 800 1.05rem var(--display);
+    box-shadow: 4px 4px 0 var(--shadow);
+    animation: goyang 4s ease-in-out infinite;
+  }
+  .s1 { top: 8px; left: 0; background: var(--lilac); --r: -12deg; }
+  .s2 { top: 44px; right: -4px; background: var(--yellow); --r: 10deg; animation-delay: -1.3s; }
+  .s3 { bottom: 16px; left: 14px; background: var(--pink); --r: 7deg; animation-delay: -2.6s; }
+
+  /* Pita berjalan */
+  .band-luar { overflow: hidden; padding-block: 18px; }
+  .band {
+    width: 106%; margin-left: -3%; overflow: hidden;
+    background: var(--lime); color: var(--ink);
+    border-block: 3px solid var(--line);
+    transform: rotate(-1.6deg);
+  }
+  .track { display: flex; width: max-content; animation: geser 28s linear infinite; }
+  .track span { padding: 14px 0 14px 28px; font: 800 1.35rem var(--display); white-space: nowrap; text-transform: uppercase; }
+  .track span::after { content: "✦"; margin-left: 28px; color: var(--blue); }
+
+  /* Karya */
+  section { padding-block: clamp(56px, 7vw, 88px) 0; }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 28px; }
+  h2 { margin: 0; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.05; letter-spacing: -.025em; }
+  .filters { display: flex; gap: 8px; }
+  .filters button {
+    padding: 8px 16px; border: 2.5px solid var(--line); border-radius: 999px;
+    background: var(--surface); color: var(--text); font: 700 .95rem var(--body); cursor: pointer;
+  }
+  .filters button[aria-pressed="true"] { background: var(--lime); color: var(--ink); }
+
+  .bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 22px; }
+  .card {
+    padding: clamp(22px, 3vw, 34px);
+    background: var(--surface);
+    border: 3px solid var(--line); border-radius: 30px;
+    box-shadow: 7px 7px 0 var(--shadow);
+  }
+  .card h3 { margin: 0; font-size: 2rem; line-height: 1.1; }
+  .card p { margin: 10px 0 18px; }
+
+  .utama { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 40px; align-items: center; background: var(--blue); color: #fff; }
+  .nama { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .ikon {
+    display: grid; place-items: center; flex: none; width: 56px; height: 56px; overflow: hidden;
+    border: 2.5px solid var(--ink); border-radius: 16px;
+    background: var(--yellow); color: var(--ink); font: 800 1.6rem var(--display);
+  }
+  .ikon img { width: 100%; height: 100%; object-fit: cover; }
+  .nama strong { font: 800 1.7rem var(--display); }
+  .status { padding: 3px 12px; border-radius: 999px; border: 2px solid var(--ink); background: var(--lime); color: var(--ink); font-size: .8rem; font-weight: 800; }
+  .utama h3 { font-size: clamp(2.2rem, 5vw, 3.7rem); line-height: 1.02; letter-spacing: -.025em; color: var(--yellow); }
+  .utama p { max-width: 44ch; font-size: 1.1rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0 0 24px; padding: 0; }
+  .chips li { padding: 5px 13px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); font-size: .85rem; font-weight: 700; }
+  .chips li:nth-child(4n+2) { background: var(--pink); }
+  .chips li:nth-child(4n+3) { background: var(--lime); }
+  .chips li:nth-child(4n+4) { background: var(--lilac); }
+  .jamin { margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; padding: 0; font: 700 .85rem var(--mono); }
+  .jamin li::before { content: "✓ "; color: var(--yellow); }
+  .utama .btn { background: var(--yellow); color: var(--ink); border-color: var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+
+  .struk {
+    position: relative; justify-self: center; width: min(320px, 100%);
+    padding: 24px 22px 30px; background: #fffdf6; color: var(--ink);
+    font: 500 .84rem/1.4 var(--mono);
+    transform: rotate(3deg); transition: transform .25s;
+    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
+    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
+  }
+  .struk:hover { transform: rotate(0); }
+  .struk h4 { margin: 0; text-align: center; font-size: 1.35rem; letter-spacing: .06em; }
+  .struk small { display: block; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 2px dashed #bbb6ad; text-align: center; color: #66616b; }
+  .baris { display: flex; justify-content: space-between; gap: 10px; padding-block: 4px; }
+  .total { margin-top: 10px; padding-top: 12px; border-top: 2px dashed #bbb6ad; font-size: 1rem; font-weight: 800; }
+  .cap {
+    display: table; margin: 14px auto 0; padding: 3px 16px;
+    border: 4px double #c02f1d; border-radius: 8px; color: #c02f1d;
+    font-size: 1.5rem; font-weight: 800; letter-spacing: .18em; transform: rotate(-9deg);
+  }
+
+  .kecil { display: flex; flex-direction: column; align-items: flex-start; }
+  .kecil .btn { margin-top: auto; }
+  .kecil .ikon { margin-bottom: 16px; }
+  .warna0 { background: var(--pink); color: var(--ink); }
+  .warna1 { background: var(--orange); color: var(--ink); }
+  .warna2 { background: var(--lilac); color: var(--ink); }
+  .warna3 { background: var(--yellow); color: var(--ink); }
+  .kecil .btn { background: #fff; color: var(--ink); border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+
+  .pasang { grid-column: span 2; }
+  .langkah { display: grid; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
+  .langkah li { display: grid; grid-template-columns: 130px 1fr; gap: 12px; align-items: center; padding: 12px 16px; border: 2.5px solid var(--line); border-radius: 18px; }
+  .langkah b { font: 800 1.05rem var(--display); }
+
+  .next { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; background: var(--lime); color: var(--ink); }
+  .next .tanya { align-self: flex-end; font: 800 7rem/.8 var(--display); transform: rotate(12deg); }
+  .next p { margin: 8px 0 0; }
+
+  /* Tentang, kontak, kaki */
+  .tentang { background: var(--pink); color: var(--ink); }
+  .tentang h2 { max-width: 16ch; }
+  .tentang p { max-width: 52ch; margin: 18px 0 0; font-size: 1.15rem; }
+  .contacts { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+  footer { margin-top: clamp(64px, 8vw, 104px); overflow: hidden; text-align: center; }
+  .raksasa { font: 800 clamp(4rem, 22vw, 17rem)/.9 var(--display); letter-spacing: -.045em; color: var(--blue); text-shadow: .03em .03em 0 var(--pink), .06em .06em 0 var(--lime); }
+  footer p { margin: 8px 0 24px; font-weight: 700; }
+
+  @keyframes putar { to { transform: rotate(360deg); } }
+  @keyframes geser { to { transform: translateX(-50%); } }
+  @keyframes goyang { 0%, 100% { transform: translateY(0) rotate(var(--r)); } 50% { transform: translateY(-10px) rotate(var(--r)); } }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 24px; }
+    .collage { height: 220px; width: min(320px, 100%); margin-inline: auto; }
+    .badge { width: 180px; height: 180px; }
+    .bento { grid-template-columns: 1fr; }
+    .pasang { grid-column: auto; }
+    .utama { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .nav { padding-left: 16px; }
+    .menu a { padding: 8px 10px; }
+    .langkah li { grid-template-columns: 1fr; gap: 2px; }
+    .actions .btn, .utama .btn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="wrap nav">
+  <a class="brand" href="#atas">MH2005</a>
+  <div class="menu">
+    <a href="#karya">Karya</a>
+    <a href="#tentang">Tentang</a>
+    <a href="#kontak" id="nav-kontak" hidden>Kontak</a>
+    <button type="button" class="tema" id="tema" aria-label="Ganti mode terang atau gelap">◐</button>
+  </div>
+</nav>
+
+<header class="wrap hero" id="atas">
+  <div>
+    <h1>Semua karya <mark>MH2005</mark> ngumpul di sini.</h1>
+    <p class="sub">Web dan aplikasi buatan kami. Tinggal pilih, klik, langsung pakai.</p>
+    <div class="actions">
+      <a class="btn pink" href="#karya">Liat karyanya ↓</a>
+      <a class="btn" id="coba" target="_blank" rel="noopener" hidden></a>
+    </div>
+  </div>
+  <div class="collage" aria-hidden="true">
+    <svg class="badge" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="97" fill="#ff8f45" stroke="#15121c" stroke-width="4"/>
+      <g class="putar">
+        <path id="lingkar" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0" fill="none"/>
+        <text font-size="20" font-weight="800" fill="#15121c" style="font-family: var(--display)">
+          <textPath href="#lingkar" textLength="462">WEB ✦ APLIKASI ✦ MH2005 ✦</textPath>
+        </text>
+      </g>
+      <circle cx="100" cy="100" r="50" fill="#d4fb4b" stroke="#15121c" stroke-width="4"/>
+      <circle cx="83" cy="88" r="6" fill="#15121c"/>
+      <circle cx="117" cy="88" r="6" fill="#15121c"/>
+      <path d="M76 109q24 26 48 0" fill="none" stroke="#15121c" stroke-width="7" stroke-linecap="round"/>
+    </svg>
+    <span class="sticker s1">web</span>
+    <span class="sticker s2">aplikasi</span>
+    <span class="sticker s3">klik aja!</span>
+  </div>
+</header>
+
+<div class="band-luar" aria-hidden="true"><div class="band"><div class="track" id="pita"></div></div></div>
+
+<main>
+  <section class="wrap" id="karya">
+    <div class="head">
+      <h2>Karya kami</h2>
+      <div class="filters" id="filter" role="group" aria-label="Saring berdasarkan jenis" hidden>
+        <button type="button" data-filter="Semua" aria-pressed="true">Semua</button>
+        <button type="button" data-filter="Web" aria-pressed="false">Web</button>
+        <button type="button" data-filter="Aplikasi" aria-pressed="false">Aplikasi</button>
+      </div>
+    </div>
+    <div class="bento" id="daftar" aria-live="polite"></div>
+    <noscript><p>Aktifkan JavaScript buat liat daftar karyanya.</p></noscript>
+  </section>
+
+  <section class="wrap" id="tentang">
+    <div class="card tentang">
+      <h2>MH2005 itu rumahnya semua karya kami.</h2>
+      <p>Cukup simpan satu link ini. Web atau aplikasi baru dari MH2005 bakal nongol di sini, siap dicobain.</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="kontak" hidden>
+    <h2>Sapa kami</h2>
+    <div class="contacts" id="daftar-kontak"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="raksasa" aria-hidden="true">MH2005</div>
+  <p>© <span id="tahun"></span> MH2005</p>
+</footer>
+
+<script>
+  const data = window.MH2005 || { produk: [], kontak: {} };
+  const $ = id => document.getElementById(id);
+
+  function el(tag, attrs, ...anak) {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, v);
+    node.append(...anak.filter(Boolean));
+    return node;
+  }
+
+  // "namaweb.com" dianggap "https://namaweb.com"; skema selain http(s) diabaikan.
+  function alamat(link) {
+    const s = (link || "").trim();
+    if (!s || /^https?:\/\//i.test(s)) return s;
+    return /^[a-z][a-z0-9+.-]*:/i.test(s) ? "" : "https://" + s;
+  }
+
+  const jenisDari = p => [].concat(p.jenis || []);
+
+  function ikon(p) {
+    const kotak = el("span", { class: "ikon", "aria-hidden": "true" });
+    const huruf = p.nama.charAt(0).toUpperCase();
+    if (!p.ikon) { kotak.append(huruf); return kotak; }
+    const img = el("img", { src: p.ikon, alt: "" });
+    img.addEventListener("error", () => kotak.replaceChildren(huruf));
+    kotak.append(img);
+    return kotak;
+  }
+
+  function tombol(p) {
+    const url = alamat(p.link);
+    if (!url) return el("span", { class: "status" }, "Link menyusul");
+    return el("a", { class: "btn", href: url, target: "_blank", rel: "noopener" }, "Buka " + p.nama + " ↗");
+  }
+
+  const daftarTeks = (kelas, isi) => isi && el("ul", { class: kelas }, ...isi.map(t => el("li", null, t)));
+
+  function struk(baris) {
+    const rp = n => n.toLocaleString("id-ID");
+    const total = baris.reduce((jumlah, [, harga]) => jumlah + harga, 0);
+    return el("div", { class: "struk" },
+      el("h4", null, "STRUK BONCOS"),
+      el("small", null, "contoh sebulan “jajan dikit”"),
+      ...baris.map(([nama, harga]) => el("div", { class: "baris" }, el("span", null, nama), el("b", null, rp(harga)))),
+      el("div", { class: "baris total" }, el("span", null, "TOTAL BOCOR"), el("span", null, "Rp" + rp(total))),
+      el("div", { class: "cap" }, "BONCOS")
+    );
+  }
+
+  // Karya pertama tampil besar, sisanya jadi kartu warna-warni.
+  function kartu(p, i) {
+    const kepala = el("div", { class: "nama" },
+      ikon(p),
+      el("strong", null, p.nama),
+      el("span", { class: "status" }, p.status),
+      el("span", { class: "status" }, jenisDari(p).join(" + "))
+    );
+    if (i === 0) {
+      return el("article", { class: "card utama" },
+        el("div", null,
+          kepala,
+          el("h3", null, p.slogan || p.nama),
+          el("p", null, p.deskripsi),
+          daftarTeks("chips", p.fitur),
+          tombol(p),
+          daftarTeks("jamin", p.label)
+        ),
+        p.struk && struk(p.struk)
+      );
+    }
+    return el("article", { class: "card kecil warna" + ((i - 1) % 4) },
+      ikon(p),
+      el("h3", null, p.nama),
+      el("p", null, p.deskripsi),
+      el("p", null, el("b", null, jenisDari(p).join(" + ") + " · " + p.status)),
+      tombol(p)
+    );
+  }
+
+  function kartuPasang(p) {
+    return el("article", { class: "card pasang" },
+      el("h3", null, "Pasang " + p.nama + " di HP-mu"),
+      el("ul", { class: "langkah" }, ...p.pasang.map(([alat, cara]) =>
+        el("li", null, el("b", null, alat), el("span", null, cara))))
+    );
+  }
+
+  function tampilkan(filter) {
+    const cocok = data.produk
+      .map((p, i) => [p, i])
+      .filter(([p]) => filter === "Semua" || jenisDari(p).includes(filter));
+    const berikutnya = el("article", { class: "card next" },
+      el("span", { class: "tanya", "aria-hidden": "true" }, "?"),
+      el("div", null,
+        el("h3", null, "Next drop"),
+        el("p", null, "Karya berikutnya bakal nongol di sini.")
+      )
+    );
+    $("daftar").replaceChildren(
+      ...cocok.map(([p, i]) => kartu(p, i)),
+      ...cocok.filter(([p]) => p.pasang).map(([p]) => kartuPasang(p)),
+      berikutnya
+    );
+  }
+
+  // Tombol saring baru muncul kalau karyanya lebih dari satu.
+  $("filter").hidden = data.produk.length < 2;
+  document.querySelectorAll("#filter button").forEach(b => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll("#filter button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      tampilkan(b.dataset.filter);
+    });
+  });
+
+  const andalan = data.produk.find(p => alamat(p.link));
+  if (andalan) {
+    $("coba").href = alamat(andalan.link);
+    $("coba").textContent = "Coba " + andalan.nama + " ↗";
+    $("coba").hidden = false;
+  }
+
+  // Pita: dua bagian yang sama persis supaya putarannya mulus.
+  const kata = ["MH2005", "Web", "Aplikasi", ...data.produk.map(p => p.nama)];
+  for (let i = 0; i < 6; i++) $("pita").append(...kata.map(k => el("span", null, k)));
+
+  (function kontak() {
+    const k = data.kontak || {};
+    const akun = s => encodeURIComponent(s.trim().replace(/^@/, ""));
+    const links = [];
+    if (k.email) links.push(["Email", "mailto:" + k.email.trim()]);
+    if (k.whatsapp) links.push(["WhatsApp", "https://wa.me/" + k.whatsapp.replace(/\D/g, "").replace(/^0/, "62")]);
+    if (k.instagram) links.push(["Instagram", "https://instagram.com/" + akun(k.instagram)]);
+    if (k.tiktok) links.push(["TikTok", "https://tiktok.com/@" + akun(k.tiktok)]);
+    if (!links.length) return;
+    $("daftar-kontak").append(...links.map(([nama, href]) => el("a", { class: "btn", href }, nama)));
+    $("kontak").hidden = false;
+    $("nav-kontak").hidden = false;
+  })();
+
+  const root = document.documentElement;
+  try { const simpan = localStorage.getItem("tema"); if (simpan) root.dataset.theme = simpan; } catch {}
+  $("tema").addEventListener("click", () => {
+    const gelap = root.dataset.theme
+      ? root.dataset.theme === "dark"
+      : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = gelap ? "light" : "dark";
+    try { localStorage.setItem("tema", root.dataset.theme); } catch {}
+  });
+
+  $("tahun").textContent = new Date().getFullYear();
+  tampilkan("Semua");
+</script>
+</body>
+</html>
